@@ -1,0 +1,437 @@
+{
+  "version": 2,
+  "about": "Pitchblock scoring rules (https://pitchblock.email). Points add up for each message. They are heuristic, not a probability.",
+  "settings": {
+    "review_at": 30,
+    "cold_at": 50,
+    "confident_at": 80,
+    "young_domain_blocks_whole_domain_days": 365,
+    "my_domains": [],
+    "safelist": []
+  },
+  "never_touch": {
+    "own_domain": true,
+    "safelist": true,
+    "i_have_written_to_them": true
+  },
+  "tool_tiers": {
+    "cold_first": {
+      "points": 40,
+      "points_if_likely": 25
+    },
+    "unnamed_sequencer": {
+      "points": 30,
+      "points_if_likely": 30
+    },
+    "sales_engagement": {
+      "points": 15,
+      "points_if_likely": 10
+    },
+    "mainstream": {
+      "points": 5,
+      "points_if_likely": 0
+    }
+  },
+  "tools": [
+    {
+      "name": "Instantly",
+      "tier": "cold_first",
+      "hosts": [
+        "itrackly.com",
+        "inproxalberta1.net"
+      ],
+      "cname": [
+        "itrackly.com"
+      ],
+      "likely_pattern": "uuid7_first"
+    },
+    {
+      "name": "Smartlead",
+      "tier": "cold_first",
+      "hosts": [
+        "sleadtrack.com",
+        "sleadt.com"
+      ],
+      "cname": [
+        "sleadtrack.com",
+        "sleadt.com"
+      ]
+    },
+    {
+      "name": "lemlist",
+      "tier": "cold_first",
+      "hosts": [
+        "lemlst.org",
+        "lemlist.com"
+      ],
+      "cname": [
+        "lemlist.com"
+      ],
+      "gmail_app": [
+        "696963989851"
+      ]
+    },
+    {
+      "name": "Amplemarket",
+      "tier": "cold_first",
+      "hosts": [
+        "amplmkt.com",
+        "amplmktpx.net",
+        "mktpxampl.com"
+      ],
+      "cname": [
+        "amplmkt.com"
+      ],
+      "gmail_app": [
+        "341605307468"
+      ]
+    },
+    {
+      "name": "Apollo",
+      "tier": "cold_first",
+      "cname_likely": [
+        "aploevent.com",
+        "aplostats.com"
+      ],
+      "likely_pattern": "uuid7_ruby"
+    },
+    {
+      "name": "Unnamed A",
+      "tier": "unnamed_sequencer",
+      "headers": [
+        "X-Conv-Ref"
+      ],
+      "hosts": [
+        "unsubdom.com"
+      ]
+    },
+    {
+      "name": "Unnamed B",
+      "tier": "unnamed_sequencer",
+      "pattern": "python_cluster"
+    },
+    {
+      "name": "Unnamed C",
+      "tier": "unnamed_sequencer",
+      "pattern": "uuid_clock"
+    },
+    {
+      "name": "Salesloft",
+      "tier": "sales_engagement",
+      "hosts": [
+        "salesloft.com"
+      ],
+      "cname": [
+        "salesloft.com"
+      ],
+      "gmail_app": [
+        "300935273661"
+      ]
+    },
+    {
+      "name": "Outreach",
+      "tier": "sales_engagement",
+      "headers": [
+        "X-OUTREACH-SENT"
+      ],
+      "hosts": [
+        "outreach.io",
+        "outrch.com"
+      ],
+      "cname": [
+        "outrch.com"
+      ]
+    },
+    {
+      "name": "Groove",
+      "tier": "sales_engagement",
+      "hosts": [
+        "groove.co",
+        "grvlnk.com"
+      ],
+      "gmail_app": [
+        "1098270747392"
+      ]
+    },
+    {
+      "name": "Gong",
+      "tier": "sales_engagement",
+      "headers": [
+        "x-gong-email-entity"
+      ],
+      "hosts": [
+        "gong.io"
+      ]
+    },
+    {
+      "name": "Pipedrive",
+      "tier": "sales_engagement",
+      "hosts": [
+        "pipedrive.email"
+      ],
+      "gmail_app": [
+        "121553989074"
+      ]
+    },
+    {
+      "name": "HubSpot Sales",
+      "tier": "sales_engagement",
+      "hosts": [
+        "hs-sales-engage.com",
+        "hs-sales-sub.com"
+      ]
+    },
+    {
+      "name": "Mail merge add-on",
+      "tier": "sales_engagement",
+      "hosts": [
+        "mailmerge.eu"
+      ]
+    },
+    {
+      "name": "HubSpot",
+      "tier": "mainstream",
+      "headers": [
+        "X-HS-Cid"
+      ],
+      "hosts": [
+        "hubspotemail.net",
+        "hubspotlinks.com"
+      ]
+    },
+    {
+      "name": "Constant Contact",
+      "tier": "mainstream",
+      "headers": [
+        "X-CTCT-ID"
+      ],
+      "hosts": [
+        "constantcontact.com"
+      ]
+    },
+    {
+      "name": "Brevo",
+      "tier": "mainstream",
+      "headers": [
+        "X-Mailin-Client"
+      ]
+    },
+    {
+      "name": "Zoho CRM",
+      "tier": "mainstream",
+      "hosts": [
+        "zohocrm.com",
+        "zcpublic.com"
+      ]
+    },
+    {
+      "name": "Sender.net",
+      "tier": "mainstream",
+      "hosts": [
+        "sender.net",
+        "campaign-statistics.com"
+      ]
+    },
+    {
+      "name": "Salesforce",
+      "tier": "mainstream",
+      "headers": [
+        "X-SFDC-App"
+      ]
+    },
+    {
+      "name": "Marketo",
+      "tier": "mainstream",
+      "headers": [
+        "X-MarketoID"
+      ]
+    },
+    {
+      "name": "SendGrid",
+      "tier": "mainstream",
+      "headers": [
+        "X-SG-EID"
+      ]
+    }
+  ],
+  "signals": {
+    "domain_under_30_days": {
+      "on": true,
+      "points": 45,
+      "max_days": 30
+    },
+    "domain_under_90_days": {
+      "on": true,
+      "points": 40,
+      "max_days": 90
+    },
+    "domain_under_180_days": {
+      "on": true,
+      "points": 15,
+      "max_days": 180
+    },
+    "domain_under_365_days": {
+      "on": true,
+      "points": 10,
+      "max_days": 365
+    },
+    "domain_changed_recently": {
+      "on": true,
+      "points": 15,
+      "max_days": 90
+    },
+    "domain_dead": {
+      "on": true,
+      "points": 40
+    },
+    "domain_placeholder": {
+      "on": true,
+      "points": 25
+    },
+    "domain_site_failing": {
+      "on": true,
+      "points": 15
+    },
+    "redirects_elsewhere": {
+      "on": true,
+      "points": 25,
+      "max_days": 1825
+    },
+    "lookalike_of_real_site": {
+      "on": true,
+      "points": 15
+    },
+    "redirects_same_name": {
+      "on": true,
+      "points": 5
+    },
+    "redirect_adds_tracking": {
+      "on": true,
+      "points": 20
+    },
+    "cheap_ending": {
+      "on": true,
+      "points": 10,
+      "endings": [
+        "shop",
+        "site",
+        "online",
+        "live",
+        "pro",
+        "digital",
+        "info",
+        "land",
+        "space",
+        "xyz",
+        "top",
+        "click",
+        "store",
+        "icu",
+        "website"
+      ]
+    },
+    "sales_word_in_domain": {
+      "on": true,
+      "points": 5,
+      "starts": [
+        "get",
+        "try",
+        "use",
+        "go",
+        "join",
+        "choose",
+        "meet",
+        "hello",
+        "with",
+        "hire",
+        "ask",
+        "pick",
+        "my"
+      ],
+      "ends": [
+        "hq",
+        "pro",
+        "prime",
+        "online",
+        "teams",
+        "mail",
+        "now",
+        "clear",
+        "group",
+        "link",
+        "labs"
+      ]
+    },
+    "broken_merge_tag": {
+      "on": true,
+      "points": 60,
+      "patterns": [
+        "\\{\\{[^}]{1,200}(\\}\\}|$)",
+        "\\{(random|first_?name|company)\\b"
+      ]
+    },
+    "fake_reply": {
+      "on": true,
+      "points": 45
+    },
+    "no_reverse_name": {
+      "on": true,
+      "points": 20
+    },
+    "message_id_mismatch": {
+      "on": true,
+      "points": 10
+    },
+    "reply_to_opt_out": {
+      "on": true,
+      "points": 45,
+      "patterns": [
+        "(reply|say|respond|send)[^.]{0,25}[\"“”'](no|no thanks|stop|out|not interested|remove me|unsubscribe)[\"“”']",
+        "reply unsubscribe",
+        "let us know or send us a quick note with not interested",
+        "take you (off|out)"
+      ]
+    },
+    "unanswered_streak": {
+      "on": true,
+      "points": 10,
+      "min_messages": 3
+    },
+    "same_setup": {
+      "on": true,
+      "points": 25,
+      "max_days_apart": 14
+    },
+    "established_domain": {
+      "on": true,
+      "points": -15,
+      "min_days": 1825
+    }
+  },
+  "jev": {
+    "max_chars": 6000,
+    "questions": {
+      "reply_to_opt_out": {
+        "points": 45,
+        "at": 0.7
+      },
+      "broken_merge_tag": {
+        "points": 60,
+        "at": 0.8
+      },
+      "unsolicited_pitch": {
+        "points": 30,
+        "at": 0.7
+      },
+      "message_type": {
+        "points_by_answer": {
+          "personal": -30,
+          "existing_work": -30,
+          "receipt_or_alert": -40,
+          "newsletter": -10
+        },
+        "at": 0.6
+      }
+    }
+  }
+}
