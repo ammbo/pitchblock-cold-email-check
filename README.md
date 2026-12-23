@@ -14,8 +14,7 @@ This skill uses the scoring rules from [Pitchblock](https://pitchblock.email). I
 
 | | Free | Connected |
 | --- | --- | --- |
-| Status | Works today | **Not open yet.** See [pitchblock.email](https://pitchblock.email) for status |
-| Account | None | Paid Pitchblock account |
+| Account | None | [Pitchblock account](https://account.pitchblock.email). 14 days free with no card, then paid |
 | Scores and labels email | Yes | Yes |
 | Checks the sender's domain and the wording online | No | Yes |
 | Prepares abuse reports | No | Yes. You approve each one before it is sent |
@@ -51,13 +50,27 @@ If Claude Code is already running and does not find the skill, enter `/reload-sk
 Say **"Set up cold-email-check."** Claude then:
 
 1. Tests that the skill works.
-2. Checks whether your email is connected, and confirms which mailbox.
-3. Asks who to protect, whether to label cold email, and how strict to be.
-4. Saves your settings and offers a first check.
+2. Asks whether to connect a free Pitchblock trial or continue without an account.
+3. Checks whether your email is connected, and confirms which mailbox.
+4. Asks who to protect, whether to label cold email, and how strict to be.
+5. Saves your settings and offers a first check.
 
 You can skip all of it. The defaults work without setup.
 
 Claude Code saves your settings in `~/.pitchblock.json`. Claude on the web cannot keep files between chats, so it gives you a short block to paste into a project's instructions.
+
+## Connect Pitchblock
+
+Go to **[account.pitchblock.email](https://account.pitchblock.email)**. Enter your email and the code we send, choose **Connect to Claude**, and press **Allow**. Your 14-day trial starts by itself, with no card. You never need an AI key of your own.
+
+In Claude Code, run these instead. The second opens the same page:
+
+```sh
+claude mcp add --transport http --scope user pitchblock https://api.pitchblock.email/mcp
+claude mcp login pitchblock
+```
+
+Then say **"Turn on connected mode."** To disconnect, or to delete your account, use the same page.
 
 ## Use it
 
@@ -95,13 +108,13 @@ These are the standard thresholds. Setup can make them stricter or more cautious
 
 Points are a rule of thumb, not a probability. A high score is not proof of wrongdoing, and a low score does not mean you wanted the email. The skill does not detect phishing, scams or malware. Every signal and its points are listed in [signals.md](cold-email-check/references/signals.md).
 
-Free mode does not look up the sender's domain, so it misses signs such as a domain registered last week.
+Free mode does not look up the sender's domain, so it misses signs such as a domain registered last week. Connected mode checks that.
 
 ## Privacy
 
 **Free mode:** the scoring script runs where Claude runs code, and it makes no network requests. Nothing is sent to Pitchblock.
 
-**Connected mode**, once it opens, sends Pitchblock the sender's domain and mail server address, the names of linked sites, the subject and up to 6,000 characters of each message you check. An AI model reads the text. Your address and the names you list are removed first, but the text can still hold private details. An abuse report includes the original message. Claude asks you before turning this mode on.
+**Connected mode** sends Pitchblock the sender's domain and mail server address, the names of linked sites, the subject and up to 6,000 characters of each message you check. An AI model reads the text. Your address and the names you list are removed first, but the text can still hold private details. An abuse report includes the original message. Pitchblock does not keep the text. Claude asks you before turning this mode on. See the [privacy notes](https://pitchblock.email/privacy/).
 
 In both modes, Claude itself reads any message you give it, under your own Claude account and privacy settings.
 
