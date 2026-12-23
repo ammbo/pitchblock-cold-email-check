@@ -13,7 +13,7 @@ Ask what time suits them. The default is every day at 8 in the morning. Create n
 If you have a tool for scheduled tasks, use it with this text. If not, give the user the text and the place to paste it.
 
 ```
-Every day at 8 in the morning, do this: check the mail that reached my inbox in the last 24 hours for cold email, up to 30 messages. Skip anyone I have ever written to. Score the rest with Pitchblock, using the cold-email-check skill if you have it. Give me one short list of the cold ones: sender, points and main reason, highest first. If there are none, say so in one line. Don't move, delete, block, report, unsubscribe or reply.
+Every day at 8 in the morning, do this: check the mail that reached my inbox in the last 24 hours for cold email, up to 30 messages. Skip anyone I have ever written to, unless Pitchblock lists them as a company I asked to stop. Score the rest with Pitchblock, using the cold-email-check skill if you have it. Give me one short list of the cold ones: sender, points and main reason, highest first. Say who wrote again after I asked them to stop. If there are none, say so in one line. Don't move, delete, block, report, unsubscribe or reply.
 ```
 
 | App | Where |
@@ -30,10 +30,10 @@ A scheduled run may start with nothing from this chat. If the user's settings ar
 ## Make sure it can run
 
 1. Run the task once while the user is there, if the app allows it.
-2. If the app asks for permission, the user can allow the email search and read tools, `score_email` and `check_email` for later runs. A run that needs a click can stop and wait.
-3. Tell them to leave `prepare_report` and anything that sends mail on "ask first".
+2. If the app asks for permission, the user can allow the email search and read tools, `score_email`, `check_email`, `list_stop_requests` and `list_team_senders` for later runs. A run that needs a click can stop and wait.
+3. Tell them to leave `prepare_report`, `prepare_stop_request`, `update_team_senders` and anything that sends mail on "ask first".
 4. If the user is in connected mode, say that each scored message uses one check, so 30 a day at most.
 
 ## During a scheduled run
 
-Score, list, and label if labels are on. Never prepare or send a report, and never reply, delete, block or unsubscribe. If the mailbox or Pitchblock cannot be reached, say so in the result. Do not show an empty list as if no cold email was found.
+Score, list, and label if labels are on. Never prepare or send a report or a request to stop, never change a team's lists, and never reply, delete, block or unsubscribe. If the mailbox or Pitchblock cannot be reached, say so in the result. Do not show an empty list as if no cold email was found.

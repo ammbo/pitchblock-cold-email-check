@@ -18,6 +18,8 @@ This skill uses the scoring rules from [Pitchblock](https://pitchblock.email). I
 | Scores and labels email | Yes | Yes |
 | Checks the sender's domain and the wording online | No | Yes |
 | Prepares abuse reports | No | Yes. You approve each one before it is sent |
+| Asks a company to stop, and notices if it writes again | No | Yes. You approve the request before it is sent |
+| Shares who to block and who to leave alone with a team | No | Yes, during a trial or with the Team plan |
 | Sends email text to Pitchblock | Never | Yes, for messages you check. Never for people you know |
 
 ## Install
@@ -118,7 +120,7 @@ Free mode does not look up the sender's domain, so it misses signs such as a dom
 
 **Free mode:** the scoring script runs where Claude runs code, and it makes no network requests. Nothing is sent to Pitchblock.
 
-**Connected mode** sends Pitchblock the sender's domain and mail server address, the names of linked sites, the subject and up to 6,000 characters of each message you check. An AI model reads the text. Your address and the names you list are removed first, but the text can still hold private details. An abuse report includes the original message. Pitchblock does not keep the text. Claude asks you before turning this mode on. See the [privacy notes](https://pitchblock.email/privacy/).
+**Connected mode** sends Pitchblock the sender's domain and mail server address, the names of linked sites, the subject and up to 6,000 characters of each message you check. An AI model reads the text. Your address and the names you list are removed first, but the text can still hold private details. An abuse report includes the original message. A request to stop sends its headers, and Pitchblock keeps the company's domain and the date. Pitchblock does not keep the text. Claude asks you before turning this mode on. See the [privacy notes](https://pitchblock.email/privacy/).
 
 In both modes, Claude itself reads any message you give it, under your own Claude account and privacy settings.
 
