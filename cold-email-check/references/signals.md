@@ -12,7 +12,7 @@ A sender is protected, and gets no points, if the user has written to them or if
 
 | Signal | Points | Say it as | Needs headers |
 | --- | --- | --- | --- |
-| `broken_merge_tag` | 60 | Leaked template code, such as an unfilled `{{first_name}}` | No |
+| `broken_merge_tag` | 60 | Leaked template code, such as an unfilled `{{first_name}}` or visible `{Hi\|Hello}` spintax | No |
 | `fake_reply` | 45 | The subject says "Re:" but the message replies to nothing | Yes |
 | `reply_to_opt_out` | 45 | Asks you to reply to opt out | No |
 | `no_reverse_name` | 20 | The sending server has no proper name | Yes |

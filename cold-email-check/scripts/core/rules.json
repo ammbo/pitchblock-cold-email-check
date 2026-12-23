@@ -367,7 +367,9 @@
       "points": 60,
       "patterns": [
         "\\{\\{[^}]{1,200}(\\}\\}|$)",
-        "\\{(random|first_?name|company)\\b"
+        "\\{(random|first_?name|company)\\b",
+        "\\{(?=[^{}]{0,400}\\|)(?:[^{}|]{0,80}\\|){0,12}\\s*(?:hi|hiya|hey|hello|howdy|greetings|dear|good (?:morning|afternoon|evening))\\b[^{}]{0,300}\\}",
+        "\\{(?=[^{}]{0,400}\\|)(?![^{}]{0,400}(?:--|[|\\s]-\\w))(?:[\\w '’,.!?&-]{0,80}\\|){0,12}\\s*[a-z'’]+ [a-z'’]+[\\w\\s'’,.!?&|-]{0,300}\\}"
       ]
     },
     "fake_reply": {
