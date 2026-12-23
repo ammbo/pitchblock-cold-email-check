@@ -10,10 +10,20 @@ function parts(raw, out = []) { const [h, body] = split(raw), H = Object.fromEnt
   if (bd) { for (const p of body.split('--' + bd[1]).slice(1)) if (!p.startsWith('--')) parts(p.replace(/^\r?\n/, ''), out); }
   else if (/^text\//i.test(ct)) { const e = (H['content-transfer-encoding'] || '').toLowerCase().trim(); out.push({ html: /html/i.test(ct), text: dec(e === 'base64' ? b64(body) : e === 'quoted-printable' ? qp(body) : bytes(body), ct.match(/charset="?([^";\s]+)/i)?.[1]) }); }
   return out; }
+// What a reader sees. Comments go first: they hold Outlook-only copies, which can carry a sender's harmless template code. A cut-off last tag goes too.
+// Each step reads the text once, so a message built to be slow is not.
+function visible(s) {
+  s = s.replace(/<!--[\s\S]*?(?:-->|$)/g, ' ');
+  for (const t of ['style', 'script', 'head']) s = s.split(new RegExp(`</${t}>`, 'i')).map((x, i, all) => i < all.length - 1 ? x.replace(new RegExp(`<${t}\\b[\\s\\S]*`, 'i'), ' ') : x).join('');
+  const end = s.lastIndexOf('>') + 1;
+  return s.slice(0, end).replace(/<(br|\/p|\/div)[^>]*>/gi, '\n').replace(/<[^>]+>/g, ' ') + s.slice(end).replace(/<\/?[a-z][\s\S]*/i, ' ');
+}
+// HTML that arrives labelled as plain text, as when an agent pastes a message's source without its Content-Type line.
+const MARKUP = /<!doctype html|<\/?(?:html|head|body|table|tr|td|div|span|p|br|img)(?:\s[^<>]*)?\/?>/i;
 export function parse(raw) { // raw: latin1 string
   const [list] = split(raw), headers = {}; for (const [k, v] of list) headers[k] ??= v;
   const ps = parts(raw), html = ps.filter(p => p.html).map(p => p.text).join('\n'), plain = ps.filter(p => !p.html).map(p => p.text).join('\n');
-  const clean = ent((plain.trim() ? plain : html.replace(/<(style|script|head)[\s\S]*?<\/\1>/gi, ' ').replace(/<(br|\/p|\/div)[^>]*>/gi, '\n').replace(/<[^>]+>/g, ' '))).replace(/[­͏​-‏⁠﻿]/g, '');
+  const clean = ent(!plain.trim() ? visible(html) : MARKUP.test(plain) ? visible(plain) : plain).replace(/[­͏​-‏⁠﻿]/g, '');
   const text = clean.split(/\n\s*(?:On .{5,120}wrote:|-{3,} ?Original|From: )/)[0].replace(/\s+/g, ' ').trim();
   const urls = [...(ent(html) + ' ' + plain + ' ' + (headers['list-unsubscribe'] || '')).matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map(x => x[1].toLowerCase());
   const received = list.filter(x => x[0] === 'received').map(x => x[1]).join(' \n ');
