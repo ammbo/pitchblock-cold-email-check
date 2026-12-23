@@ -84,4 +84,10 @@ Offer one of these, and stop there if they decline:
 - "Want me to check your latest 10 emails?" if the mailbox is connected
 - "Paste an email you think is cold, and I will score it." if it is not
 
+## 7. Make it daily
+
+After a first check of their mailbox has worked, recommend a daily check, so they don't have to remember to ask. [daily-check.md](daily-check.md) has the wording and the steps. Skip this if the mailbox is not connected or the app has no scheduled tasks.
+
+## Later
+
 If a result looks wrong to them, offer to protect that sender or adjust the settings. To change anything later, they can say "change my cold-email-check settings".

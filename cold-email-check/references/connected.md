@@ -21,6 +21,8 @@ claude mcp add --transport http --scope user pitchblock https://api.pitchblock.e
 claude mcp login pitchblock
 ```
 
+**In another agent,** such as ChatGPT, Codex, Grok, Muse, Gemini, OpenClaw or Hermes, the user adds a custom MCP server with the address `https://api.pitchblock.email/mcp`, over streamable HTTP, and signs in with OAuth. The steps for each one are at https://pitchblock.email/agents/.
+
 When they say it is done, look for the two tools. If they are not there yet, the user may need to start a new chat and turn Pitchblock on in its list of connectors, or start a new Claude Code session. Then go to **Turn it on**.
 
 - **If the page does not load or says accounts are not open,** say so and carry on in free mode.
@@ -46,7 +48,7 @@ Ask which names to remove, such as their own name and company. Save them as `hid
    node scripts/check.mjs message.eml --sent 0 --received 1 --service-request
    ```
 
-4. Pass exactly that to `check_email`. Add nothing from the original message.
+4. Pass exactly that to `check_email`. Do not use `score_email` here: it is for agents without this skill, and it needs the whole message. Add nothing from the original message.
 5. Save the answer to a temporary file, and score again:
 
    ```bash

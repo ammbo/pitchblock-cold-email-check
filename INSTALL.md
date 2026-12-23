@@ -13,7 +13,7 @@ Tell the user what you will install and where, and get their yes first.
    git clone --depth 1 https://github.com/ammbo/pitchblock-cold-email-check "$(mktemp -d)/pitchblock"
    ```
 
-3. Copy its `cold-email-check` folder into the user's skills folder. For Claude Code that is `~/.claude/skills/`. For another agent, use the folder its documentation names. If `cold-email-check` is already there, ask before replacing it. The user's settings are in `~/.pitchblock.json`, so replacing the folder keeps them.
+3. Copy its `cold-email-check` folder into the user's skills folder. For Claude Code that is `~/.claude/skills/`. For Codex, Gemini CLI, OpenClaw and Muse Code it is `~/.agents/skills/`. For Hermes Agent it is `~/.hermes/skills/`. For another agent, use the folder its documentation names. If `cold-email-check` is already there, ask before replacing it. The user's settings are in `~/.pitchblock.json`, so replacing the folder keeps them.
 4. Test the copy, using the folder you chose:
 
    ```sh
@@ -32,3 +32,7 @@ You cannot install a skill for the user there. Give them these steps:
 2. Turn on code execution in **Settings > Capabilities**.
 3. Open **Plugins** in the sidebar, choose **Add > Upload plugin** and pick the zip. If the sidebar shows **Customize** instead, go to **Customize > Skills > + > Create skill > Upload a skill**.
 4. Start a new chat and say "Set up cold-email-check".
+
+## If you are in another app that can't run Node
+
+The skill will not work there. Pitchblock's connector gives the same scores without it. The steps for ChatGPT, Grok, Muse, Gemini and others are at https://pitchblock.email/agents/.

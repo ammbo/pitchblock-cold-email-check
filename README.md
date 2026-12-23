@@ -54,6 +54,7 @@ Say **"Set up cold-email-check."** Claude then:
 3. Checks whether your email is connected, and confirms which mailbox.
 4. Asks who to protect, whether to label cold email, and how strict to be.
 5. Saves your settings and offers a first check.
+6. Recommends a daily check, so you don't have to remember to ask.
 
 You can skip all of it. The defaults work without setup.
 
@@ -70,6 +71,8 @@ claude mcp add --transport http --scope user pitchblock https://api.pitchblock.e
 claude mcp login pitchblock
 ```
 
+For ChatGPT, Codex, Grok, Muse, Gemini, OpenClaw, Hermes, Perplexity and others, follow **[the steps for your agent](https://pitchblock.email/agents/)**. They work without this skill too.
+
 Then say **"Turn on connected mode."** To disconnect, or to delete your account, use the same page.
 
 ## Use it
@@ -78,6 +81,7 @@ Then say **"Turn on connected mode."** To disconnect, or to delete your account,
 - "Is this a real reply or a fake Re:?"
 - "Which of my last 20 emails are cold?" with Claude's Gmail connector turned on
 - "Label the cold emails from this week."
+- "Check my new mail for cold email every morning at 8."
 - "Never flag anyone from mycompany.com."
 
 If Claude answers without a score, name the skill: "Use cold-email-check on this."
