@@ -33,6 +33,8 @@ Without headers the script also switches off `fake_reply` and `unanswered_streak
 
 These need Pitchblock's online checks. In free mode they never appear in the results, so do not claim them.
 
+If the message has no date, the script measures the domain's age up to today, and the detail says "no more than". The email was sent before today, so the domain was no older then.
+
 | Signal | Points | Meaning |
 | --- | --- | --- |
 | `domain_under_30_days` | 45 | Domain registered less than 30 days before the email |
