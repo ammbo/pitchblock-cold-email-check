@@ -53,7 +53,7 @@ Ask which names to remove, such as their own name and company. Save them as `hid
    node scripts/check.mjs message.eml --sent 0 --received 1 --service-result answer.json
    ```
 
-Report this result as usual. If the tool fails or the monthly allowance is used up, give the free score and say that the online checks did not run. Each call uses the allowance, so in a batch, send only the messages the user asks about or those that scored below 50 and look like a pitch.
+Report this result as usual. If the tool fails or the account is out of checks, give the free score and say that the online checks did not run. Each call uses one check, so in a batch, send only the messages the user asks about or those that scored below 50 and look like a pitch.
 
 ## Prepare a report
 

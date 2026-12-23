@@ -143,6 +143,8 @@ The first scores 90 and the second 0. Both messages are invented. Options:
 
 Open an issue in this repository. Issues are public, so never paste a real email into one. Replace names, addresses and links first.
 
+For your account, a payment or anything private, email help@pitchblock.email.
+
 ## Credit and license
 
 Made by [Pitchblock](https://pitchblock.email). Free to use, change and share under the [MIT License](LICENSE). Copies must keep the copyright and license notice. If you build on it, please also credit Pitchblock with a link to https://pitchblock.email. The license covers this repository, not the Pitchblock service.
