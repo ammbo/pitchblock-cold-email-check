@@ -1,5 +1,5 @@
 // Pure scoring. No network or file access, so the extension can reuse it as is.
-import { rootOf } from './domain.mjs';
+import { FREE, rootOf } from './domain.mjs';
 export { rootOf } from './domain.mjs';
 const label = d => d.split('.')[0].replace(/-/g, '');
 const under = (host, list = []) => list.some(s => host === s || host.endsWith('.' + s));
@@ -40,11 +40,13 @@ export function score(m, facts, rules, context = {}) {
   const test = (id, text) => (S[id].patterns || []).filter(p => new RegExp(p, 'i').test(text));
   const tool = detectTool(m, rules, context.cnames);
   if (tool) { const t = rules.tool_tiers[tool.tier]; hits.push({ id: 'tool_' + tool.tier, points: tool.confidence === 'confirmed' ? t.points : t.points_if_likely, note: `${tool.name} (${tool.confidence})` }); }
-  const free = /^(gmail|outlook|hotmail|yahoo|icloud|proton|aol|live)\./.test(d), f = free ? null : facts; let age = null;
+  const free = FREE.test(d), f = free ? null : facts; let age = null;
   // Pasted text often has no date. The email cannot be from the future, so its domain was no older then than it is now.
-  const dated = Number.isFinite(m.date), sentBy = dated ? m.date : context.now ?? Date.now(), daysSince = d => Math.floor((sentBy - Date.parse(d)) / 864e5);
+  const now = context.now ?? Date.now(), sentAt = m.sentAt ?? m.date, dated = sentAt <= now + 864e5, sentBy = dated ? sentAt : now, daysSince = d => Math.floor((sentBy - Date.parse(d)) / 864e5);
   if (f) {
-    if (f.registered) { const days = daysSince(f.registered); if (dated) age = days; const k = ['domain_under_30_days', 'domain_under_90_days', 'domain_under_180_days', 'domain_under_365_days'].find(k => S[k].on && days < S[k].max_days); if (k) add(k, `${dated ? '' : 'no more than '}${days} days old`); }
+    // Mail older than the domain's registration means the domain changed hands, or a wrong date. Its age then is unknown, so it adds nothing.
+    if (f.registered && daysSince(f.registered) < -1) { /* no age */ }
+    else if (f.registered) { const days = Math.max(0, daysSince(f.registered)); if (dated) age = days; const k = ['domain_under_30_days', 'domain_under_90_days', 'domain_under_180_days', 'domain_under_365_days'].find(k => S[k].on && days < S[k].max_days); if (k) add(k, `${dated ? '' : 'no more than '}${days} days old`); }
     else if (f.lastChanged && sentBy - Date.parse(f.lastChanged) < S.domain_changed_recently.max_days * 864e5) add('domain_changed_recently', f.lastChanged);
     if (f.site === 'no_dns') add('domain_dead'); else if (f.site === 'placeholder') add('domain_placeholder', f.title); else if (f.site === 'down' || f.site === 'error') add('domain_site_failing');
     if (f.redirectsTo) { const a = label(d), b = label(f.redirectsTo), old = age !== null && age > S.redirects_elsewhere.max_days;

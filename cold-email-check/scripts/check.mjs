@@ -15,9 +15,8 @@ import { parseArgs } from 'node:util';
 import { parse } from './core/parse.mjs';
 import { LABELS, REASONS } from './core/reasons.mjs';
 import { rootOf, score } from './core/score.mjs';
+import { FREE } from './core/domain.mjs'; // On free mail, look up the address rather than the whole domain.
 
-// On free mail, look up the address rather than the whole domain.
-const FREE = /^(gmail|googlemail|outlook|hotmail|live|msn|yahoo|icloud|me|proton|protonmail|aol|gmx|zoho|fastmail)\.(com|net|me|de|co\.uk|fr|ca)$/;
 const fail = text => { console.error(text); process.exit(1); };
 const count = (name, value) => value === undefined ? null : /^\d+$/.test(value) ? Number(value) : fail(`--${name} needs a whole number`);
 const rulesFile = () => JSON.parse(readFileSync(new URL('./core/rules.json', import.meta.url), 'utf8'));
